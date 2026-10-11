@@ -1,0 +1,51 @@
+<!doctype html><html lang="pt-BR"><link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#14213d">
+<link rel="apple-touch-icon" href="/static/icon-192.png"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Fretes &amp; Mudanças</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script></head><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js")</script>
+<body data-csrf="{{ csrf }}">
+<header><strong>🚚 Fretes &amp; Mudanças</strong>
+<form method="post" action="{{ url_for('logout') }}"><span class="muted">{{ user }}</span>
+<button class="btn">Sair</button></form></header>
+<main>
+<section class="card filters">
+ <label>Recorte<select id="modo">
+  <option value="dia">Dia</option><option value="semana">Semana</option>
+  <option value="mes" selected>Mês</option><option value="ano">Ano</option>
+  <option value="custom">Período personalizado</option></select></label>
+ <label id="refWrap">Data de referência<input type="date" id="ref"></label>
+ <label id="iniWrap" hidden>De<input type="date" id="ini"></label>
+ <label id="fimWrap" hidden>Até<input type="date" id="fim"></label>
+ <span class="muted" id="rotulo"></span>
+</section>
+<section class="kpis">
+ <div class="card kpi big"><span>Mudanças concluídas no mês</span><b id="kMes">0</b><small id="kMesRot"></small></div>
+ <div class="card kpi"><span>Faturamento</span><b id="kFat">-</b></div>
+ <div class="card kpi"><span>Custos</span><b id="kCus">-</b></div>
+ <div class="card kpi"><span>Lucro</span><b id="kLuc">-</b></div>
+</section>
+<section class="grid2">
+ <div class="card"><h3>Faturamento e lucro por período</h3><canvas id="c1"></canvas></div>
+ <div class="card"><h3>Período atual vs. anterior</h3><canvas id="c2"></canvas></div>
+</section>
+<section class="card">
+ <div class="row"><h3>Registros</h3><button class="btn primary" id="novo">+ Novo</button></div>
+ <div class="tablewrap"><table><thead><tr><th>Data</th><th>Tipo</th><th>Cliente</th><th>Origem → Destino</th>
+ <th class="num">Cobrado</th><th class="num">Custos</th><th class="num">Lucro</th><th>Status</th><th></th></tr></thead>
+ <tbody id="tb"></tbody></table></div><p class="muted" id="vazio" hidden>Nenhum registro neste recorte.</p>
+</section></main>
+<dialog id="dlg"><form id="f" class="form"><h3 id="dt">Novo registro</h3>
+ <input type="hidden" name="id">
+ <label>Data<input type="date" name="data" required></label>
+ <label>Tipo<select name="tipo">{% for t in tipos %}<option>{{ t }}</option>{% endfor %}</select></label>
+ <label>Cliente<input name="cliente" required maxlength="120"></label>
+ <label>Origem<input name="origem" required maxlength="200"></label>
+ <label>Destino<input name="destino" required maxlength="200"></label>
+ <label>Valor cobrado (R$)<input name="valor" type="number" step="0.01" min="0" required></label>
+ <label>Custos (R$)<input name="custos" type="number" step="0.01" min="0" value="0"></label>
+ <label>Status<select name="status">{% for s in status %}<option>{{ s }}</option>{% endfor %}</select></label>
+ <label class="full">Observações<textarea name="observacoes" maxlength="500"></textarea></label>
+ <div class="actions full"><button type="button" class="btn" id="cancel">Cancelar</button><button class="btn primary">Salvar</button></div>
+</form></dialog>
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

@@ -1,0 +1,11 @@
+<!doctype html><html lang="pt-BR"><link rel="manifest" href="/static/manifest.json">
+<meta name="theme-color" content="#14213d">
+<link rel="apple-touch-icon" href="/static/icon-192.png"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>Entrar - Fretes</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body class="center"><form method="post" class="card login">
+<h1>🚚 Fretes &amp; Mudanças</h1><p class="muted">Entre para continuar</p>
+{% if erro %}<div class="alert">{{ erro }}</div>{% endif %}
+<label>Usuário<input name="username" required autofocus autocomplete="username"></label>
+<label>Senha<input name="password" type="password" required autocomplete="current-password"></label>
+<button class="btn primary">Entrar</button></form></body></html>

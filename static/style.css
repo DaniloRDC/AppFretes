@@ -1,0 +1,28 @@
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#f3f5f9;color:#1b2430}
+.center{display:grid;place-items:center;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#14213d;color:#fff}
+header form{display:flex;gap:10px;align-items:center}header .muted{color:#cbd5e1}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:16px}
+.card{background:#fff;border-radius:12px;padding:16px;box-shadow:0 1px 3px #0001}
+.muted{color:#64748b}label{display:grid;gap:4px;font-size:.85rem;color:#475569}
+input,select,textarea{padding:9px;border:1px solid #cbd5e1;border-radius:8px;font:inherit;width:100%}
+.btn{padding:9px 14px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;cursor:pointer;font:inherit}
+.btn.primary{background:#2563eb;color:#fff;border-color:#2563eb}.btn.danger{color:#b91c1c}
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.filters label{min-width:150px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi span{color:#64748b;font-size:.85rem}.kpi b{display:block;font-size:1.5rem;margin-top:4px}
+.kpi.big{background:#2563eb;color:#fff}.kpi.big span,.kpi.big small{color:#dbeafe}.kpi.big b{font-size:2.6rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row{display:flex;justify-content:space-between;align-items:center}
+.tablewrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:8px;border-bottom:1px solid #e2e8f0;text-align:left;white-space:nowrap}.num{text-align:right}
+.pos{color:#15803d}.neg{color:#b91c1c}
+.tag{padding:2px 8px;border-radius:99px;background:#e2e8f0;font-size:.78rem}
+.tag.Concluído{background:#dcfce7}.tag.Cancelado{background:#fee2e2}.tag.Agendado{background:#fef9c3}
+dialog{border:0;border-radius:12px;padding:0;width:min(560px,94vw)}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:18px}.form h3{grid-column:1/-1;margin:0}
+.full{grid-column:1/-1}.actions{display:flex;justify-content:flex-end;gap:8px}
+.login{width:min(360px,92vw);display:grid;gap:12px}.login h1{margin:0;font-size:1.4rem}
+.alert{background:#fee2e2;color:#991b1b;padding:8px;border-radius:8px}
+@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}.kpi.big{grid-column:1/-1}
+.grid2{grid-template-columns:1fr}.form{grid-template-columns:1fr}}
