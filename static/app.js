@@ -65,12 +65,18 @@ function graficos(atual,ant,[a,b],fat,cus,fatA,cusA){
 }
 function tabela(){
   $("vazio").hidden=dados.length>0;
-  $("tb").innerHTML=dados.map(r=>{const l=lucro(r);return `<tr><td>${r.data.split("-").reverse().join("/")}</td>
-  <td>${esc(r.tipo)}</td><td>${esc(r.cliente)}</td><td>${esc(r.origem)} → ${esc(r.destino)}</td>
-  <td class="num">${brl(r.valor)}</td><td class="num">${brl(r.custos)}</td>
-  <td class="num ${l>=0?"pos":"neg"}">${brl(l)}</td><td><span class="tag ${esc(r.status)}">${esc(r.status)}</span></td>
-  <td><button class="btn" data-e="${r.id}">Editar</button> <button class="btn danger" data-d="${r.id}">Excluir</button></td></tr>`}).join("");
+  $("tb").innerHTML=dados.map(r=>{const l=lucro(r);return `<tr>
+  <td data-label="Data">${r.data.split("-").reverse().join("/")}</td>
+  <td data-label="Tipo">${esc(r.tipo)}</td>
+  <td data-label="Cliente">${esc(r.cliente)}</td>
+  <td data-label="Trajeto">${esc(r.origem)} → ${esc(r.destino)}</td>
+  <td data-label="Cobrado" class="num">${brl(r.valor)}</td>
+  <td data-label="Custos" class="num">${brl(r.custos)}</td>
+  <td data-label="Lucro" class="num ${l>=0?"pos":"neg"}">${brl(l)}</td>
+  <td data-label="Status"><span class="tag ${esc(r.status)}">${esc(r.status)}</span></td>
+  <td class="acoes"><button class="btn" data-e="${r.id}">Editar</button> <button class="btn danger" data-d="${r.id}">Excluir</button></td></tr>`}).join("");
 }
+
 function abrir(r){
   const f=$("f"); f.reset(); $("dt").textContent=r?"Editar registro":"Novo registro";
   f.id.value=r?r.id:""; f.data.value=r?r.data:iso(new Date());
