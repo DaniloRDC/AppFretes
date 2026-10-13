@@ -1,9 +1,11 @@
-import os, sqlite3, secrets
+import os, sqlite3, secrets, time
 from functools import wraps
 from flask import Flask, g, request, session, redirect, url_for, render_template, jsonify, abort
 from werkzeug.security import check_password_hash, generate_password_hash
+from werkzeug.middleware.proxy_fix import ProxyFix
 
 app = Flask(__name__)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
 # SECRET_KEY vem do ambiente (nunca fica no codigo)
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 app.config.update(
@@ -35,7 +37,9 @@ def init_db():
       id INTEGER PRIMARY KEY, data TEXT NOT NULL, tipo TEXT NOT NULL, cliente TEXT NOT NULL,
       origem TEXT NOT NULL, destino TEXT NOT NULL, valor REAL NOT NULL, custos REAL NOT NULL DEFAULT 0,
       status TEXT NOT NULL, observacoes TEXT DEFAULT '');
-    CREATE INDEX IF NOT EXISTS idx_fretes_data ON fretes(data);""")
+    CREATE INDEX IF NOT EXISTS idx_fretes_data ON fretes(data);
+    CREATE TABLE IF NOT EXISTS tentativas(ip TEXT NOT NULL, ts REAL NOT NULL);
+    CREATE INDEX IF NOT EXISTS idx_tentativas_ip ON tentativas(ip);""")
     c.commit(); c.close()
 
 def create_user(username, password):
@@ -72,16 +76,30 @@ def headers(r):
     r.headers["X-Frame-Options"] = "DENY"
     return r
 
+MAX_TENTATIVAS = 5
+JANELA = 15 * 60  # segundos
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     erro = None
     if request.method == "POST":
-        u = db().execute("SELECT * FROM users WHERE username=?", (request.form.get("username", "").strip(),)).fetchone()
+        ip = request.remote_addr or "?"
+        agora = time.time()
+        d = db()
+        d.execute("DELETE FROM tentativas WHERE ts < ?", (agora - JANELA,))
+        rows = d.execute("SELECT ts FROM tentativas WHERE ip=? ORDER BY ts", (ip,)).fetchall()
+        if len(rows) >= MAX_TENTATIVAS:
+            d.commit()
+            minutos = int(rows[0]["ts"] + JANELA - agora) // 60 + 1
+            return render_template("login.html", erro=f"Muitas tentativas. Tente novamente em {minutos} minuto(s)."), 429
+        u = d.execute("SELECT * FROM users WHERE username=?", (request.form.get("username", "").strip(),)).fetchone()
         if u and check_password_hash(u["password_hash"], request.form.get("password", "")):
+            d.execute("DELETE FROM tentativas WHERE ip=?", (ip,)); d.commit()
             session.clear(); session.permanent = True
             session["uid"] = u["id"]; session["user"] = u["username"]
             session["csrf"] = secrets.token_hex(16)
             return redirect(url_for("index"))
+        d.execute("INSERT INTO tentativas(ip, ts) VALUES(?, ?)", (ip, agora)); d.commit()
         erro = "Usuário ou senha inválidos."
     return render_template("login.html", erro=erro)
 
@@ -147,8 +165,8 @@ def excluir(i):
 def cli_create_user():
     """Cria/atualiza usuário: flask create-user"""
     import getpass
-    u = input("Usuário: ").strip(); p = getpass.getpass("Senha (mín. 10 caracteres): ")
-    if len(p) < 10: raise SystemExit("Senha muito curta.")
+    u = input("Usuário: ").strip(); p = getpass.getpass("Senha (mín. 6 caracteres): ")
+    if len(p) < 6: raise SystemExit("Senha muito curta.")
     create_user(u, p); print("Usuário salvo.")
 
 init_db()
