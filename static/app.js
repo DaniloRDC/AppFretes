@@ -41,7 +41,11 @@ async function carregar(){
   const mesF=[new Date(ref.getFullYear(),ref.getMonth(),1),new Date(ref.getFullYear(),ref.getMonth()+1,0)];
   const [atual,ant,mes]=await Promise.all([busca(f),busca(p),busca(mesF)]);
   dados=atual;
-  $("kMes").textContent=mes.filter(r=>r.tipo==="Mudança"&&r.status==="Concluído").length;
+  const conc=mes.filter(r=>r.status==="Concluído");
+const nMud=conc.filter(r=>r.tipo==="Mudança").length;
+const nFre=conc.filter(r=>r.tipo==="Frete").length;
+$("kMes").textContent=nMud+nFre;
+$("kDet").textContent=`${nMud} mudança(s) · ${nFre} frete(s)`;
   $("kMesRot").textContent=ref.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
   const fat=soma(atual,r=>r.valor), cus=soma(atual,r=>r.custos);
   $("kFat").textContent=brl(fat); $("kCus").textContent=brl(cus);
