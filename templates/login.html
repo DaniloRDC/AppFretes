@@ -10,6 +10,7 @@
   font-size:1.2rem;line-height:1;cursor:pointer;padding:0;display:flex;
   align-items:center;justify-content:center}
 .olho:hover{background:#e2e8f0}
+.check{display:flex;align-items:center;gap:8px;font-size:.9rem}.check input{width:auto}
 </style></head>
 <body class="center"><form method="post" class="card login">
 <h1>🚚 Fretes &amp; Mudanças</h1><p class="muted">Entre para continuar</p>
@@ -21,6 +22,7 @@
     <button type="button" id="olho" class="olho" aria-label="Mostrar senha" aria-pressed="false">👁</button>
   </span>
 </label>
+<label class="check"><input type="checkbox" name="confiar" value="1"> Confiar neste dispositivo por 30 dias</label>
 <button class="btn primary">Entrar</button></form>
 <script>
 const s=document.getElementById("senha"), o=document.getElementById("olho");

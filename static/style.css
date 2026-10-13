@@ -52,4 +52,6 @@ input,select,textarea{font-size:16px}
  td .btn{padding:10px 16px}
 
 .kpi small{display:block}
+
+a.btn{text-decoration:none;color:inherit;display:inline-block}
 }
