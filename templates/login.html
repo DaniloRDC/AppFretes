@@ -2,10 +2,34 @@
 <meta name="theme-color" content="#14213d">
 <link rel="apple-touch-icon" href="/static/icon-192.png"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Entrar - Fretes</title>
-<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"><style>
+.pw{position:relative;display:block}
+.pw input{width:100%;padding-right:48px}
+.olho{position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  width:36px;height:36px;border:0;background:transparent;border-radius:8px;
+  font-size:1.2rem;line-height:1;cursor:pointer;padding:0;display:flex;
+  align-items:center;justify-content:center}
+.olho:hover{background:#e2e8f0}
+</style></head>
 <body class="center"><form method="post" class="card login">
 <h1>🚚 Fretes &amp; Mudanças</h1><p class="muted">Entre para continuar</p>
 {% if erro %}<div class="alert">{{ erro }}</div>{% endif %}
 <label>Usuário<input name="username" required autofocus autocomplete="username"></label>
-<label>Senha<input name="password" type="password" required autocomplete="current-password"></label>
-<button class="btn primary">Entrar</button></form></body></html>
+<label>Senha
+  <span class="pw">
+    <input id="senha" name="password" type="password" required autocomplete="current-password">
+    <button type="button" id="olho" class="olho" aria-label="Mostrar senha" aria-pressed="false">👁</button>
+  </span>
+</label>
+<button class="btn primary">Entrar</button></form>
+<script>
+const s=document.getElementById("senha"), o=document.getElementById("olho");
+o.onclick=()=>{
+  const ver=s.type==="password";
+  s.type=ver?"text":"password";
+  o.textContent=ver?"🙈":"👁";
+  o.setAttribute("aria-pressed",ver);
+  o.setAttribute("aria-label",ver?"Ocultar senha":"Mostrar senha");
+};
+</script>
+</body></html>
